@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class MainServlet extends HttpServlet {
   private static final String API_POSTS = "/api/posts";
@@ -15,9 +16,9 @@ public class MainServlet extends HttpServlet {
 
   @Override
   public void init() {
-    final var repository = new PostRepository();
-    final var service = new PostService(repository);
-    controller = new PostController(service);
+    var context = new AnnotationConfigApplicationContext();
+    context.scan("ru.netology");     context.refresh();
+    controller = context.getBean(PostController.class);
   }
 
   @Override
